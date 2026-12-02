@@ -32,8 +32,74 @@
   var RESERVA = 'https://formularios-reserva.pedro-105.workers.dev/enviar/';
   var GUARDADOS = 'respaldoFormularios.pendientes', SIETE_DIAS = 7 * 864e5;
   if (!window.fetch || window.__respaldoFormularios) return;
-  window.__respaldoFormularios = '2026-10-19';
+  window.__respaldoFormularios = '2026-12-02';
   var fetchOriginal = window.fetch.bind(window);
+
+  /* ---------- 02/12/2026: IDENTIFICADOR DEL CLIC DEL ANUNCIO (gclid/gbraid/wbraid) ----------
+     Pedro, 02/12: subir a Google Ads las matrículas reales por el clic del anuncio, en TODAS las webs.
+     - Al llegar desde un anuncio (?gclid=… / ?gbraid=… / ?wbraid=…) se guarda en sessionStorage (solo esta visita,
+       se borra al cerrar la pestaña; nada persistente).
+     - Al enviar un formulario a nuestro servicio se añade como _gclid/_gbraid/_wbraid SOLO si el visitante ha dado
+       permiso de datos para publicidad (Consent Mode de Google: ad_user_data = granted). Sin permiso no se manda.
+     - Si la web ya manda su propio _gclid (tpcmetal.es, cursos-prevencion.net, .org) no se toca.
+     El servicio lo guarda en /var/lib/formularios/avisos-AAAA-MM.jsonl («anuncio»); no va al correo ni al CRM. */
+  var CLAVES_ANUNCIO = ['gclid', 'gbraid', 'wbraid'], ALMACEN_ANUNCIO = 'formularios.anuncio';
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search), a = {}, hay = false;
+      CLAVES_ANUNCIO.forEach(function (k) { var v = q.get(k); if (v && /^[\w\-.~]{10,200}$/.test(v)) { a[k] = v; hay = true; } });
+      if (hay) sessionStorage.setItem(ALMACEN_ANUNCIO, JSON.stringify(a));
+    } catch (e) { }
+  }());
+  function permisoAnuncios() {
+    try {
+      var e = window.google_tag_data && google_tag_data.ics && google_tag_data.ics.entries;
+      var x = e && e.ad_user_data;
+      if (!x) return false;
+      return (x.update !== undefined ? x.update : x.default) === true;
+    } catch (e2) { return false; }
+  }
+  function datosAnuncio() {
+    if (!permisoAnuncios()) return null;
+    try { var a = JSON.parse(sessionStorage.getItem(ALMACEN_ANUNCIO) || 'null'); return a && typeof a === 'object' ? a : null; }
+    catch (e) { return null; }
+  }
+  /* Devuelve el cuerpo con los campos del anuncio añadidos (si no los trae ya). */
+  function conAnuncio(b) {
+    var a = datosAnuncio();
+    if (!a) return b;
+    try {
+      if (typeof FormData !== 'undefined' && b instanceof FormData) {
+        CLAVES_ANUNCIO.forEach(function (k) { if (a[k] && !b.has('_' + k)) b.append('_' + k, a[k]); });
+        return b;
+      }
+      if (typeof URLSearchParams !== 'undefined' && b instanceof URLSearchParams) {
+        CLAVES_ANUNCIO.forEach(function (k) { if (a[k] && !b.has('_' + k)) b.append('_' + k, a[k]); });
+        return b;
+      }
+      if (typeof b === 'string' && /^\s*\{/.test(b)) {
+        var o = JSON.parse(b);
+        CLAVES_ANUNCIO.forEach(function (k) { if (a[k] && !o['_' + k]) o['_' + k] = a[k]; });
+        return JSON.stringify(o);
+      }
+      if (typeof b === 'string') {
+        var u = new URLSearchParams(b);
+        CLAVES_ANUNCIO.forEach(function (k) { if (a[k] && !u.has('_' + k)) u.append('_' + k, a[k]); });
+        return u.toString();
+      }
+    } catch (e) { }
+    return b;
+  }
+  function anuncioEnFormulario(f) {
+    var a = datosAnuncio();
+    if (!a) return;
+    CLAVES_ANUNCIO.forEach(function (k) {
+      if (!a[k] || (f.elements && f.elements['_' + k])) return;
+      var i = document.createElement('input');
+      i.type = 'hidden'; i.name = '_' + k; i.value = a[k];
+      f.appendChild(i);
+    });
+  }
 
   function conTiempo(url, op, ms) {
     var o = {}, k;
@@ -164,6 +230,7 @@
     }
     var m = PRINCIPAL.exec(u0);
     if (!m || !op || String(op.method || '').toUpperCase() !== 'POST') return fetchOriginal(url, op);
+    op = Object.assign({}, op, { body: conAnuncio(op.body) });   /* 02/12/2026: clic del anuncio */
     var cuerpo = cuerpoRespaldo(op.body);
     function alRespaldo(motivo) {
       if (cuerpo === null) throw motivo instanceof Error ? motivo : new Error('formulario: sin respaldo posible');
@@ -188,6 +255,7 @@
   window.addEventListener('submit', function (e) {
     var f = e.target, m = f && f.action && PRINCIPAL.exec(f.action);
     if (!m || e.defaultPrevented || f.__respaldoMirado) return;
+    anuncioEnFormulario(f);   /* 02/12/2026: clic del anuncio */
     e.preventDefault();
     function enviar(destino) {
       f.__respaldoMirado = true;
