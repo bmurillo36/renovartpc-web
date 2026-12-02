@@ -76,8 +76,11 @@ Están marcados en el código con `# PENDIENTE PEDRO`:
 - **Precio del reciclaje de 4 h:** ninguno, porque el curso no existe. Los 70 €
   que venían en el andamiaje inicial son los del **polivalente de 6 horas** y se
   han movido ahí, que es donde Pedro los tiene verificados.
-- **Precios sin confirmar** (hoy salen como «pídenos precio»): nivel inicial de
-  8 h, 10 h de directivos, 20 h de mandos intermedios, 20 h de responsables de
+- **02/12/2026 — el curso de 8 horas SIGUE VIGENTE** (Pedro 26/10 y 02/12; corrige lo del 18/10
+  «ya no se da»): aula permanente, con fecha fija, **sin precio en la web** (que llamen); casi nadie
+  lo pide porque el de 20 h lo incluye. Se nombra dentro de la ficha del 20 h. `auditar.py` se pone
+  rojo si alguna página dice que «ya no se da/imparte».
+- **Precios sin confirmar** (hoy salen como «pídenos precio»): 10 h de directivos, 20 h de mandos intermedios, 20 h de responsables de
   obra, 20 h de administrativos, 70 h de delegados de prevención y 4 h de
   primeros auxilios.
 - **Dar de alta `renovartpc` en el servicio de formularios** del VPS

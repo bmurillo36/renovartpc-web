@@ -197,14 +197,17 @@ CATALOGO = [
      "14 horas del anexo XIII. No se repite lo que ya está hecho."),
     ("Personal directivo", 10, 90,   # precio dictado por Pedro el 16/09/2026
      "Para gerencia y dirección de empresa."),
-    # Pedro 18/10/2026: el nivel inicial de 8 h ya NO se da; el de 20 h es el
-    # valido y lo convalida. Responsables de obra/tecnicos (20 h) y
+    # Pedro 02/12/2026 (corrige el 18/10): el nivel inicial de 8 h (aula
+    # permanente) SIGUE VIGENTE, con fecha fija y SIN precio en la web; casi
+    # nadie lo pide porque el de 20 h lo incluye. No va como ficha del
+    # catalogo: se nombra en la del 20 h. Responsables de obra/tecnicos (20 h) y
     # administrativos (20 h) tampoco se dan: fuera del catalogo.
     ("Curso TPC por oficio", 20, 120,
-     "El nivel inicial de hoy: 14 horas de parte común y 6 del oficio "
-     "(albañilería, ferralla, encofrados, fontanería… hay 31 oficios en el "
-     "catálogo). Es el curso válido para la tarjeta y <strong>convalida el "
-     "antiguo de 8 horas</strong>, que ya no se imparte."),
+     "14 horas de parte común y 6 del oficio (albañilería, ferralla, "
+     "encofrados, fontanería… hay 31 oficios en el catálogo). Es el que se "
+     "pide para trabajar en un oficio e <strong>incluye la formación inicial "
+     "de 8 horas</strong> (aula permanente), que sigue vigente y damos con "
+     "fecha fija: llámanos y te decimos la próxima."),
     ("Nivel básico de prevención", 60, 180,
      "El nivel básico del artículo 145. Es lo que se pide para ejercer de "
      "recurso preventivo en obra."),
@@ -316,8 +319,10 @@ PREGUNTAS = [
 
     ("Entonces, ¿para qué necesito un curso?",
      "Para <em>sacar</em> la tarjeta por primera vez sí hace falta formación en "
-     "prevención: el curso de 20 horas del oficio, que es el válido y convalida "
-     "el antiguo nivel inicial de 8 horas (ese ya no se da). Para "
+     "prevención. Lo habitual es el <a href=\"https://www.tpc20horas.es/tpc-20-horas/\" rel=\"noopener\">curso de 20 horas</a> del "
+     "oficio, que incluye la formación inicial de 8 horas (aula permanente); "
+     "el de 8 horas sigue vigente y lo damos con fecha fija, aunque casi nadie "
+     "lo pide. Para "
      "<em>renovarla</em>, no. Y hay cursos que no van de la tarjeta, sino de lo "
      "que te pide la obra: el nivel básico de 60 horas para ser recurso "
      "preventivo o los 10 de directivos."),

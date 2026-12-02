@@ -1083,9 +1083,10 @@ def cursos():
       <div class="aparece">
         <h2>Cuál te toca a ti</h2>
         <p><strong>Nunca has trabajado en construcción.</strong> El curso de
-        20 horas de tu oficio. Es el nivel inicial válido hoy y convalida el
-        antiguo de 8 horas, que ya no se da. Con eso se pide la tarjeta por
-        primera vez. Las 20 horas también las tienes explicadas
+        20 horas de tu oficio, que incluye la formación inicial de 8 horas
+        (aula permanente). El de 8 horas sigue vigente y lo damos con fecha
+        fija (llámanos y te decimos la próxima), pero casi nadie lo pide: si
+        vas a trabajar en un oficio, lo que te piden es el de 20. Las 20 horas también las tienes explicadas
         en %(tpc20)s y en %(cursotpc)s.</p>
         <p><strong>Ya tienes las 20 horas de un oficio y te piden otro.</strong>
         La polivalente de 6 horas. No se repite lo hecho.</p>
@@ -1413,8 +1414,8 @@ TODAS = [
 
     ("/cursos/",
      "Cursos de construcción en Móstoles: 20, 6, 10 y 60 horas",
-     "Cursos de construcción en Móstoles: el de 20 horas por oficio (el válido, "
-     "convalida el antiguo de 8 h), polivalente de 6, directivos de 10 y nivel "
+     "Cursos de construcción en Móstoles: el de 20 horas por oficio (incluye la "
+     "formación inicial de 8 h), polivalente de 6, directivos de 10 y nivel "
      "básico de 60.",
      cursos, None),
 

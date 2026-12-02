@@ -151,6 +151,12 @@ def parte_a():
             if frase in bajo:
                 mal("dice «%s»: el reciclaje de 4 horas de construcción NO "
                     "existe y esta web no puede insinuar que sí" % frase, url)
+    # 02/12/2026 (Pedro): el curso de 8 horas SIGUE VIGENTE. Nada de «ya no se
+    # imparte / ya no se da / antiguo de 8» en ninguna pagina.
+    import re as _re
+    for url, h in paginas_html.items():
+        if _re.search(r"(?i)(antiguo[^.<]{0,20}8 h|8 horas?[^.<]{0,40}(ya no se (da|imparte)|ya no es v))", h):
+            mal("dice que el curso de 8 horas ya no se da: SIGUE VIGENTE (Pedro 02/12/2026)", url)
     rec = paginas_html.get("/curso-reciclaje-4-horas/", "")
     if "no existe" not in rec.lower():
         mal("la página del reciclaje de 4 horas no dice claramente que hoy no "
